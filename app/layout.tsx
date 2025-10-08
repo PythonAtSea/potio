@@ -1,7 +1,15 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import localFont from "next/font/local";
+import { ThemeProvider } from "@/components/theme-provider";
+import { ThemeToggle } from "@/components/theme-toggle";
 
+const minecraftia = localFont({
+  src: [{ path: "../public/mcextended.ttf" }],
+  variable: "--font-minecraftia",
+  display: "swap",
+});
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -23,11 +31,24 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${minecraftia.variable} ${geistSans.variable} ${geistMono.variable} antialiased font-pixel min-h-screen flex flex-col`}
       >
-        {children}
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="dark"
+          disableTransitionOnChange
+        >
+          <header className="border-border border-b px-8 py-6 flex flex-row justify-between items-center">
+            <span className="text-2xl">Potio</span>
+            <ThemeToggle />
+          </header>
+          <main className="p-8 grow">{children}</main>
+          <footer className="border-border border-t px-8 py-6 flex flex-row justify-between items-center">
+            <span>[TODO]</span>
+          </footer>
+        </ThemeProvider>
       </body>
     </html>
   );
