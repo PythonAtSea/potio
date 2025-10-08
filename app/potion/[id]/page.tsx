@@ -3,6 +3,7 @@ import Link from "next/link";
 import { potions } from "../../../lib/potions";
 import { renderEffect } from "../../../lib/effects";
 import { notFound } from "next/navigation";
+import { PotionRecipe } from "../../../components/potion-recipe";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -87,6 +88,8 @@ export default async function PotionPage({ params }: PageProps) {
                   </p>
                 </div>
               )}
+
+              {potion.recipes && <PotionRecipe recipes={potion.recipes} />}
             </div>
           </div>
         </div>
