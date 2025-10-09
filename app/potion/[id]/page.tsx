@@ -60,32 +60,45 @@ export default async function PotionPage({ params }: PageProps) {
             </h1>
 
             <div className="space-y-4">
-              <div>
-                <h2 className="text-xl font-semibold mb-2">Effect</h2>
-                <p className="text-gray-500 leading-relaxed">
+              <h2 className="text-xl font-semibold mb-2">Effect</h2>
+              <div className="flex flex-row space-x-2">
+                <p className="text-amber-500 leading-relaxed">
+                  {renderEffect(potion.effectShort)}:
+                </p>
+                <p className="text-muted-foreground leading-relaxed">
                   {renderEffect(potion.effect)}
                 </p>
               </div>
 
-              {potion.extended && (
+              {potion.extended && potion.extendedShort && (
                 <div>
                   <h2 className="text-xl font-semibold mb-2">
                     {renderEffect("[EXTENDED] Extended Version")}
                   </h2>
-                  <p className="text-gray-500 leading-relaxed">
-                    {renderEffect(potion.extended)}
-                  </p>
+                  <div className="flex flex-row space-x-2">
+                    <p className="text-amber-500 leading-relaxed">
+                      {renderEffect(potion.extendedShort)}:
+                    </p>
+                    <p className="text-muted-foreground leading-relaxed">
+                      {renderEffect(potion.extended)}
+                    </p>
+                  </div>
                 </div>
               )}
 
-              {potion.enhanced && (
+              {potion.enhanced && potion.enhancedShort && (
                 <div>
                   <h2 className="text-xl font-semibold mb-2">
                     {renderEffect("[ENHANCED] Enhanced Version")}
                   </h2>
-                  <p className="text-gray-500 leading-relaxed">
-                    {renderEffect(potion.enhanced)}
-                  </p>
+                  <div className="flex flex-row space-x-2">
+                    <p className="text-amber-500 leading-relaxed">
+                      {renderEffect(potion.enhancedShort)}:
+                    </p>
+                    <p className="text-muted-foreground leading-relaxed">
+                      {renderEffect(potion.enhanced)}
+                    </p>
+                  </div>
                 </div>
               )}
 

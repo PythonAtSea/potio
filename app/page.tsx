@@ -36,8 +36,11 @@ export default function Home() {
               style={{ imageRendering: "pixelated" }}
               unoptimized
             />
-            <h2 className="text-center text-lg font-bold mb-2">
+            <h2 className="text-center text-lg font-bold">
               {renderEffect(potion.name)}
+            </h2>
+            <h2 className="text-center text-amber-500 mb-2">
+              {renderEffect(potion.effectShort)}
             </h2>
             <p className="text-center mb-4">{renderEffect(potion.effect)}</p>
           </div>

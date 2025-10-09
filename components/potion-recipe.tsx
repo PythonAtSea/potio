@@ -17,6 +17,8 @@ interface Recipe {
     image: string;
   };
   steps: RecipeStep[];
+  jeOnly: boolean;
+  beOnly: boolean;
 }
 
 interface PotionRecipeProps {
@@ -30,14 +32,30 @@ export function PotionRecipe({ recipes }: PotionRecipeProps) {
 
   return (
     <div>
-      <h2 className="text-xl font-semibold mb-4">Brewing Recipe</h2>
+      <h2 className="text-xl font-semibold mb-4">
+        Brewing Recipe{recipes.length > 1 ? "s" : ""}
+      </h2>
       <div className="space-y-6">
         {recipes.map((recipe, recipeIndex) => (
-          <div key={recipeIndex} className="space-y-3">
-            {recipeIndex > 0 && (
+          <div key={recipeIndex} className="space-y-3 flex flex-col">
+            {recipes.length > 1 && (
               <p className="text-sm text-gray-500 italic">
-                Alternative Recipe {recipeIndex + 1}:
+                {recipeIndex === 0
+                  ? "Main Recipe:"
+                  : recipes.length > 2
+                  ? `Alternative Recipe ${recipeIndex}:`
+                  : "Alternative Recipe:"}
               </p>
+            )}
+            {recipe.jeOnly && (
+              <span className="text-red-500 text-sm italic">
+                Java Edition Only!
+              </span>
+            )}
+            {recipe.beOnly && (
+              <span className="text-red-500 text-sm italic">
+                Bedrock Edition Only!
+              </span>
             )}
             <div className="flex items-center gap-3">
               <div className="flex flex-row items-center gap-3">
