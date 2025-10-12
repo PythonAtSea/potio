@@ -3,11 +3,11 @@ import Link from "next/link";
 
 export default function Page() {
   return (
-    <div className="flex flex-col gap-4 max-w-4xl mx-auto p-6">
+    <div className="flex flex-col max-w-4xl mx-auto p-6">
       <h1 className="font-semibold text-2xl">General Potion Brewing Info</h1>
-      <h1 className="text-xl">
+      <h2 className="text-xl">
         {renderEffect("[CORRUPTED] Corrupted Potions")}
-      </h1>
+      </h2>
       <p>
         Some potions are made by adding a Fermented Spider Eye to a base potion,
         which generally corrupts the potion, reversing its effects. For example,
@@ -38,7 +38,7 @@ export default function Page() {
         extended, both before and after they have been corrupted. They can also
         be turned into Splash or Lingering potions.
       </p>
-      <h1 className="text-xl">{renderEffect("[ENHANCED] Enhanced Potions")}</h1>
+      <h2 className="text-xl">{renderEffect("[ENHANCED] Enhanced Potions")}</h2>
       <p>
         Enhancing a potion increases the potency of its effects, generally by
         100%. For example, a{" "}
@@ -70,7 +70,7 @@ export default function Page() {
         Dust to a base potion. Enhanced Potions can not be extended, and are
         generally around 50% the length of a normal potion.
       </p>
-      <h1 className="text-xl">{renderEffect("[EXTENDED] Extended Potions")}</h1>
+      <h2 className="text-xl">{renderEffect("[EXTENDED] Extended Potions")}</h2>
       <p>
         Extending a potion increases the duration of its effects, generally by
         ~100%. For example, a{" "}
@@ -95,9 +95,9 @@ export default function Page() {
         Potions are brewed by adding Redstone Dust to a base potion. Extended
         Potions cannot be enhanced.
       </p>
-      <h1 className="text-xl">
+      <h2 className="text-xl">
         {renderEffect("[SPLASH-POTION] Splash Potions")}
-      </h1>
+      </h2>
       <p>
         Splash Potions are potions that can be thrown, affecting an area rather
         than a single player. Keep in mind that the further away you are from
@@ -114,6 +114,56 @@ export default function Page() {
         crafted by adding Dragon&apos;s Breath to a Splash Potion. Lingering
         potions shrink over time, and entities within the cloud cause it to
         shrink faster.
+      </p>
+      <h2 className="text-xl">{renderEffect("[EYE-DROPS] Cures")}</h2>
+      <p>
+        Cures are special potions that remove negative effects when consumed.
+        They only exist in Education Edition (or Bedrock Edition with Education
+        features enabled), and cannot be obtained in the standard game. There
+        are four cures:
+      </p>
+      <ul className="list-disc list-inside">
+        <li>
+          {renderEffect("[ANTIDOTE] ")}
+          <Link
+            href="/potion/antidote"
+            className="text-blue-500 hover:underline"
+          >
+            <b>Antidote</b>
+          </Link>
+          : Cures Poison
+        </li>
+        <li>
+          {renderEffect("[ELIXIR] ")}
+          <Link href="/potion/elixir" className="text-blue-500 hover:underline">
+            <b>Elixir</b>
+          </Link>
+          : Cures Weakness
+        </li>
+        <li>
+          {renderEffect("[EYE-DROPS] ")}
+          <Link
+            href="/potion/eye-drops"
+            className="text-blue-500 hover:underline"
+          >
+            <b>Eye Drops</b>
+          </Link>
+          : Cures Blindness
+        </li>
+        <li>
+          {renderEffect("[TONIC] ")}
+          <Link href="/potion/tonic" className="text-blue-500 hover:underline">
+            <b>Tonic</b>
+          </Link>
+          : Cures Nausea
+        </li>
+      </ul>
+      <p>
+        Cures can only be consumed when the player has the corresponding
+        negative effect. Even though they don&apos;t look like a glass bottle,
+        you still get an empty glass bottle after consumption, just like all
+        other potions. They cannot be enhanced, extended, or corrupted. They
+        also cannot be made into Splash or Lingering potions.
       </p>
     </div>
   );
