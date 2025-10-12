@@ -17,6 +17,7 @@ import {
 export default function Home() {
   const [searchText, setSearchText] = useState("");
   const [effectFilter, setEffectFilter] = useState("ALL");
+  const [sortMethod, setSortMethod] = useState("default");
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -52,6 +53,21 @@ export default function Home() {
             </SelectContent>
           </Select>
         </div>
+        <div>
+          <Label className="mb-2">Sort</Label>
+          <Select value={sortMethod} onValueChange={setSortMethod}>
+            <SelectTrigger className="w-full">
+              <SelectValue placeholder="Select a sort method" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="name">Name (A-Z)</SelectItem>
+              <SelectItem value="name-reverse">Name (Z-A)</SelectItem>
+              <SelectItem value="effect">Effect (A-Z)</SelectItem>
+              <SelectItem value="effect-reverse">Effect (Z-A)</SelectItem>
+              <SelectItem value="default">Effect Type (default)</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
       </div>
       {potions
         .filter((potion) => {
@@ -67,6 +83,33 @@ export default function Home() {
             potion.effect.toLowerCase().includes(searchText.toLowerCase()) ||
             potion.effectShort.toLowerCase().includes(searchText.toLowerCase())
           );
+        })
+        .sort((a, b) => {
+          if (sortMethod === "name") {
+            return a.name.localeCompare(b.name);
+          } else if (sortMethod === "name-reverse") {
+            return b.name.localeCompare(a.name);
+          } else if (sortMethod === "effect") {
+            return a.effectShort.localeCompare(b.effectShort);
+          } else if (sortMethod === "effect-reverse") {
+            return b.effectShort.localeCompare(a.effectShort);
+          } else if (sortMethod === "default") {
+            const effectOrder = {
+              positive: 0,
+              mixed: 1,
+              negative: 2,
+              cure: 3,
+            };
+            if (a.effectType === b.effectType) {
+              return a.name.localeCompare(b.name);
+            }
+            return (
+              effectOrder[a.effectType as keyof typeof effectOrder] -
+              effectOrder[b.effectType as keyof typeof effectOrder]
+            );
+          } else {
+            return 0;
+          }
         })
         .map((potion) => (
           <Link key={potion.id} href={"/potion/" + potion.id}>
