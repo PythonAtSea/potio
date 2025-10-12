@@ -1,51 +1,116 @@
+"use client";
 import Image from "next/image";
 import Link from "next/link";
 import { potions } from "../lib/potions";
 import { renderEffect } from "../lib/effects";
+import { Input } from "@/components/ui/input";
+import { useState } from "react";
+import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 export default function Home() {
+  const [searchText, setSearchText] = useState("");
+  const [effectFilter, setEffectFilter] = useState("ALL");
+
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-      {potions.map((potion) => (
-        <Link key={potion.id} href={"/potion/" + potion.id}>
-          <div
-            key={potion.id}
-            className="border border-border rounded-lg p-4 flex flex-col items-center h-full relative bg-card"
-          >
-            <span
-              className={`absolute top-0 left-1 ${
+      <div className="border-2 border-border bg-card md:col-span-2 lg:col-span-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 p-4">
+        <h1 className="text-3xl font-bold col-span-1 md:col-span-2 lg:col-span-3">
+          Filters
+        </h1>
+        <div>
+          <Label htmlFor="search" className="mb-2">
+            Search Potions:
+          </Label>
+          <Input
+            id="search"
+            placeholder="Potion of Bouncing"
+            value={searchText}
+            onChange={(e) => setSearchText(e.target.value)}
+          />
+        </div>
+        <div>
+          <Label htmlFor="typeFilter" className="mb-2">
+            Potion Effect:
+          </Label>
+          <Select value={effectFilter} onValueChange={setEffectFilter}>
+            <SelectTrigger className="w-full">
+              <SelectValue placeholder="Select a type" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="ALL">All Effects</SelectItem>
+              <SelectItem value="positive">Positive Effect</SelectItem>
+              <SelectItem value="mixed">Mixed Effects</SelectItem>
+              <SelectItem value="negative">Negative Effect</SelectItem>
+              <SelectItem value="cure">Cures</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+      </div>
+      {potions
+        .filter((potion) => {
+          return effectFilter === "ALL" || potion.effectType === effectFilter;
+        })
+        .filter((potion) => {
+          potion.name.toLowerCase();
+          potion.effect.toLowerCase();
+          potion.effectShort.toLowerCase();
+          return (
+            searchText === "" ||
+            potion.name.toLowerCase().includes(searchText.toLowerCase()) ||
+            potion.effect.toLowerCase().includes(searchText.toLowerCase()) ||
+            potion.effectShort.toLowerCase().includes(searchText.toLowerCase())
+          );
+        })
+        .map((potion) => (
+          <Link key={potion.id} href={"/potion/" + potion.id}>
+            <div
+              key={potion.id}
+              className={`border-2 p-4 flex flex-col items-center h-full relative bg-card ${
                 potion.effectType === "positive"
-                  ? "text-green-500"
+                  ? "border-green-500"
                   : potion.effectType === "negative"
-                  ? "text-red-500"
-                  : "text-yellow-500"
+                  ? "border-red-500"
+                  : potion.effectType === "cure"
+                  ? "border-purple-500"
+                  : "border-amber-500"
               }`}
             >
-              {potion.effectType === "positive"
-                ? "✔ Positive Effect"
-                : potion.effectType === "negative"
-                ? "✖ Negative Effect"
-                : "◆ Mixed Effect"}
-            </span>
-            <Image
-              src={potion.image}
-              alt={potion.name}
-              width={64}
-              height={64}
-              className="mb-4 w-16 h-16"
-              style={{ imageRendering: "pixelated" }}
-              unoptimized
-            />
-            <h2 className="text-center text-lg font-bold">
-              {renderEffect(potion.name)}
-            </h2>
-            <h2 className="text-center text-amber-500 mb-2">
-              {renderEffect(potion.effectShort)}
-            </h2>
-            <p className="text-center mb-4">{renderEffect(potion.effect)}</p>
-          </div>
-        </Link>
-      ))}
+              <Image
+                src={potion.image}
+                alt={potion.name}
+                width={64}
+                height={64}
+                className="mb-4 w-16 h-16"
+                style={{ imageRendering: "pixelated" }}
+                unoptimized
+              />
+              <h2 className="text-center text-lg font-bold">
+                {renderEffect(potion.name)}
+              </h2>
+              <h2
+                className={`text-center mb-2 ${
+                  potion.effectType === "positive"
+                    ? "text-green-500"
+                    : potion.effectType === "negative"
+                    ? "text-red-500"
+                    : potion.effectType === "cure"
+                    ? "text-purple-500"
+                    : "text-amber-500"
+                }`}
+              >
+                {renderEffect(potion.effectShort)}
+              </h2>
+              <p className="text-center mb-4">{renderEffect(potion.effect)}</p>
+            </div>
+          </Link>
+        ))}
     </div>
   );
 }

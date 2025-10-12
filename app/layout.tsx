@@ -4,6 +4,7 @@ import "./globals.css";
 import localFont from "next/font/local";
 import { ThemeProvider } from "@/components/theme-provider";
 import { ThemeToggle } from "@/components/theme-toggle";
+import Link from "next/link";
 
 const minecraftia = localFont({
   src: [
@@ -62,12 +63,39 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <header className="border-border border-b px-8 py-6 flex flex-row justify-between items-center">
-            <span className="text-2xl">Potio</span>
+            <div className="flex flex-row gap-4">
+              <Link href="/" className="text-xl font-bold">
+                Potio
+              </Link>
+              <div className="w-px bg-border h-8"></div>
+              <Link href="/guessingGame" className="text-xl">
+                Potion IDing game
+              </Link>
+              <div className="w-px bg-border h-8"></div>
+              <Link href="/generalInfo" className="text-xl">
+                General Brewing Info
+              </Link>
+            </div>
             <ThemeToggle />
           </header>
           <main className="p-8 grow">{children}</main>
           <footer className="border-border border-t px-8 py-6 flex flex-row justify-between items-center">
-            <span>[TODO]</span>
+            <p>
+              Made with{" "}
+              <span className="animate-pulse text-red-800 [animation-duration:3s]">
+                ❤
+              </span>{" "}
+              by{" "}
+              <a
+                href="https://github.com/pythonatsea"
+                className="text-blue-500 hover:underline"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit pythonatsea's GitHub profile (opens in new tab)"
+              >
+                pythonatsea
+              </a>
+            </p>
           </footer>
         </ThemeProvider>
       </body>

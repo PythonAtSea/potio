@@ -9,6 +9,66 @@ interface PageProps {
   params: Promise<{ id: string }>;
 }
 
+type EditionSpecificString = string | { je?: string; be?: string };
+
+const renderEditionShort = (
+  short: EditionSpecificString | undefined,
+  prefix: string,
+  effect: string,
+  effectType: string
+) => {
+  if (!short) return null;
+
+  const className = `text-xl font-semibold mb-2 ${
+    effectType === "positive"
+      ? "text-green-500"
+      : effectType === "negative"
+      ? "text-red-500"
+      : effectType === "cure"
+      ? "text-purple-500"
+      : "text-amber-500"
+  }`;
+
+  if (typeof short === "string") {
+    return (
+      <div>
+        <h2 className={className}>{renderEffect(`${prefix} ${short}:`)}</h2>
+        <p className="text-muted-foreground leading-relaxed">
+          {renderEffect(effect)}
+        </p>
+      </div>
+    );
+  }
+
+  const je = short.je;
+  const be = short.be;
+
+  if (je && be && je !== be) {
+    return (
+      <div>
+        <h2 className={className}>{renderEffect(`${prefix} JE ${je}:`)}</h2>
+        <p className="text-muted-foreground leading-relaxed">
+          {renderEffect(effect)}
+        </p>
+        <h2 className={className}>{renderEffect(`${prefix} BE ${be}:`)}</h2>
+        <p className="text-muted-foreground leading-relaxed">
+          {renderEffect(effect)}
+        </p>
+      </div>
+    );
+  } else {
+    const text = je || be || "";
+    return (
+      <div>
+        <h2 className={className}>{renderEffect(`${prefix} ${text}:`)}</h2>
+        <p className="text-muted-foreground leading-relaxed">
+          {renderEffect(effect)}
+        </p>
+      </div>
+    );
+  }
+};
+
 export default async function PotionPage({ params }: PageProps) {
   const { id } = await params;
   const potion = potions.find((p) => p.id === id);
@@ -23,24 +83,19 @@ export default async function PotionPage({ params }: PageProps) {
         href="/"
         className="inline-flex items-center text-blue-600 hover:underline mb-6"
       >
-        ← Back to Potions
+        ← Back
       </Link>
-      <div className="bg-card border border-border p-8 relative">
-        <span
-          className={`absolute top-0 left-1 ${
-            potion.effectType === "positive"
-              ? "text-green-500"
-              : potion.effectType === "negative"
-              ? "text-red-500"
-              : "text-yellow-500"
-          }`}
-        >
-          {potion.effectType === "positive"
-            ? "✔ Positive Effect"
+      <div
+        className={`bg-card border-2 p-8 relative ${
+          potion.effectType === "positive"
+            ? "border-green-500"
             : potion.effectType === "negative"
-            ? "✖ Negative Effect"
-            : "◆ Mixed Effect"}
-        </span>
+            ? "border-red-500"
+            : potion.effectType === "cure"
+            ? "border-purple-500"
+            : "border-amber-500"
+        }`}
+      >
         <div className="flex flex-col md:flex-row items-center md:items-start gap-8 ">
           <div className="flex-shrink-0">
             <Image
@@ -60,49 +115,50 @@ export default async function PotionPage({ params }: PageProps) {
             </h1>
 
             <div className="space-y-4">
-              <h2 className="text-xl font-semibold mb-2">Effect</h2>
-              <div className="flex flex-row space-x-2">
-                <p className="text-amber-500 leading-relaxed">
-                  {renderEffect(potion.effectShort)}:
-                </p>
-                <p className="text-muted-foreground leading-relaxed">
-                  {renderEffect(potion.effect)}
-                </p>
-              </div>
+              <h2
+                className={`text-xl font-semibold mb-2 ${
+                  potion.effectType === "positive"
+                    ? "text-green-500"
+                    : potion.effectType === "negative"
+                    ? "text-red-500"
+                    : potion.effectType === "cure"
+                    ? "text-purple-500"
+                    : "text-amber-500"
+                }`}
+              >
+                {renderEffect(
+                  "[" +
+                    potion.id.toUpperCase() +
+                    "] " +
+                    potion.effectShort +
+                    ":"
+                )}
+              </h2>
+              <p className="text-muted-foreground leading-relaxed">
+                {renderEffect(potion.effect)}
+              </p>
 
-              {potion.extended && potion.extendedShort && (
-                <div>
-                  <h2 className="text-xl font-semibold mb-2">
-                    {renderEffect("[EXTENDED] Extended Version")}
-                  </h2>
-                  <div className="flex flex-row space-x-2">
-                    <p className="text-amber-500 leading-relaxed">
-                      {renderEffect(potion.extendedShort)}:
-                    </p>
-                    <p className="text-muted-foreground leading-relaxed">
-                      {renderEffect(potion.extended)}
-                    </p>
-                  </div>
-                </div>
+              {renderEditionShort(
+                potion.extendedShort,
+                "[EXTENDED]",
+                potion.extended!,
+                potion.effectType
               )}
 
-              {potion.enhanced && potion.enhancedShort && (
-                <div>
-                  <h2 className="text-xl font-semibold mb-2">
-                    {renderEffect("[ENHANCED] Enhanced Version")}
-                  </h2>
-                  <div className="flex flex-row space-x-2">
-                    <p className="text-amber-500 leading-relaxed">
-                      {renderEffect(potion.enhancedShort)}:
-                    </p>
-                    <p className="text-muted-foreground leading-relaxed">
-                      {renderEffect(potion.enhanced)}
-                    </p>
-                  </div>
-                </div>
+              {renderEditionShort(
+                potion.enhancedShort,
+                "[ENHANCED]",
+                potion.enhanced!,
+                potion.effectType
               )}
 
-              {potion.recipes && <PotionRecipe recipes={potion.recipes} />}
+              {potion.recipes && (
+                <PotionRecipe
+                  recipes={potion.recipes}
+                  potionName={potion.name}
+                  potionImage={potion.image}
+                />
+              )}
             </div>
           </div>
         </div>

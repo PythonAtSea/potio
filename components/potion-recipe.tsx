@@ -11,7 +11,7 @@ interface RecipeStep {
   };
 }
 
-interface Recipe {
+interface FullRecipe {
   start: {
     name: string;
     image: string;
@@ -19,30 +19,94 @@ interface Recipe {
   steps: RecipeStep[];
   jeOnly: boolean;
   beOnly: boolean;
+  educationOnly?: boolean;
 }
+
+interface SimpleRecipe {
+  ingredient: {
+    name: string;
+    image: string;
+  };
+  jeOnly?: boolean;
+  beOnly?: boolean;
+  educationOnly?: boolean;
+}
+
+type Recipe = FullRecipe | SimpleRecipe;
 
 interface PotionRecipeProps {
   recipes: Recipe[];
+  potionName: string;
+  potionImage: string;
 }
 
-export function PotionRecipe({ recipes }: PotionRecipeProps) {
+function isSimpleRecipe(recipe: Recipe): recipe is SimpleRecipe {
+  return "ingredient" in recipe && !("start" in recipe);
+}
+
+function expandSimpleRecipe(
+  recipe: SimpleRecipe,
+  potionName: string,
+  potionImage: string
+): FullRecipe {
+  return {
+    start: {
+      name: "Water Bottle",
+      image: "https://minecraft.wiki/images/Invicon_Water_Bottle.png",
+    },
+    steps: [
+      {
+        ingredient: {
+          name: "Nether Wart",
+          image: "https://minecraft.wiki/images/Invicon_Nether_Wart.png",
+        },
+        result: {
+          name: "Awkward Potion",
+          image: "https://minecraft.wiki/images/Invicon_Water_Bottle.png",
+        },
+      },
+      {
+        ingredient: recipe.ingredient,
+        result: {
+          name: potionName,
+          image: potionImage,
+        },
+      },
+    ],
+    jeOnly: recipe.jeOnly ?? false,
+    beOnly: recipe.beOnly ?? false,
+    educationOnly: recipe.educationOnly ?? false,
+  };
+}
+
+export function PotionRecipe({
+  recipes,
+  potionName,
+  potionImage,
+}: PotionRecipeProps) {
   if (!recipes || recipes.length === 0) {
     return null;
   }
 
+  const expandedRecipes = recipes.map((recipe) =>
+    isSimpleRecipe(recipe)
+      ? expandSimpleRecipe(recipe, potionName, potionImage)
+      : recipe
+  );
+
   return (
     <div>
       <h2 className="text-xl font-semibold mb-4">
-        Brewing Recipe{recipes.length > 1 ? "s" : ""}
+        Brewing Recipe{expandedRecipes.length > 1 ? "s" : ""}
       </h2>
       <div className="space-y-6">
-        {recipes.map((recipe, recipeIndex) => (
+        {expandedRecipes.map((recipe, recipeIndex) => (
           <div key={recipeIndex} className="space-y-3 flex flex-col">
-            {recipes.length > 1 && (
+            {expandedRecipes.length > 1 && (
               <p className="text-sm text-gray-500 italic">
                 {recipeIndex === 0
                   ? "Main Recipe:"
-                  : recipes.length > 2
+                  : expandedRecipes.length > 2
                   ? `Alternative Recipe ${recipeIndex}:`
                   : "Alternative Recipe:"}
               </p>
@@ -55,6 +119,11 @@ export function PotionRecipe({ recipes }: PotionRecipeProps) {
             {recipe.beOnly && (
               <span className="text-red-500 text-sm italic">
                 Bedrock Edition Only!
+              </span>
+            )}
+            {recipe.educationOnly && (
+              <span className="text-red-500 text-sm italic">
+                Education Edition Only!
               </span>
             )}
             <div className="flex items-center gap-3">
