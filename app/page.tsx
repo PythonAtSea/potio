@@ -74,9 +74,6 @@ export default function Home() {
           return effectFilter === "ALL" || potion.effectType === effectFilter;
         })
         .filter((potion) => {
-          potion.name.toLowerCase();
-          potion.effect.toLowerCase();
-          potion.effectShort.toLowerCase();
           return (
             searchText === "" ||
             potion.name.toLowerCase().includes(searchText.toLowerCase()) ||

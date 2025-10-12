@@ -110,12 +110,12 @@ export default function Page() {
               unoptimized
             />
             <Link
-              href={`/potions/${potions[selectedPotion].id}`}
+              href={`/potion/${potions[selectedPotion].id}`}
               className="text-blue-500 hover:underline"
             >
               More info about this potion
             </Link>
-            <p>You choose the {potions[guessedPotion].name}.</p>
+            <p>You chose the {potions[guessedPotion].name}.</p>
             <Image
               src={potions[guessedPotion].image}
               alt=""

@@ -648,8 +648,8 @@ export const potions: Potion[] = [
     ],
   },
   {
-    id: "elixer",
-    name: "Elixer",
+    id: "elixir",
+    name: "Elixir",
     effectShort: "Cures Weakness",
     effect: "Removes the Weakness effect when consumed.",
     image: "https://minecraft.wiki/images/Invicon_Elixir.png",

@@ -167,9 +167,9 @@ export const effectIcons = [
     size: 24,
   },
   {
-    trigger: "[ELIXER]",
+    trigger: "[ELIXIR]",
     src: "https://minecraft.wiki/images/Invicon_Elixir.png",
-    alt: "Elixer",
+    alt: "Elixir",
     size: 24,
   },
   {
