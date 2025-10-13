@@ -1,6 +1,6 @@
 # Potio
 
-Potio is a database of Minceraft Potions! It included brewing recipes for every single potion, inclduing edition specific verions. It also includes cures, a Education Edition exclusive feature.
+Potio is a database of Minceraft Potions! It includes brewing recipes for every single potion, including edition specific versions. It also includes cures, a Education Edition exclusive feature.
 
 ## Etymology
 
