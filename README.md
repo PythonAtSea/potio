@@ -4,7 +4,7 @@ Potio is a database of Minecraft Potions! It includes brewing recipes for every 
 
 ## Etymology
 
-Potio is the latin word for potion. It's also potion without the n (duh). I think all but one of my [siege](https://siege.hackclub.com/) projects so far have had latin names lol.
+Potio is the latin word for potion. It's also potion without the n (duh). I think all but one of my [siege](https://siege.hackclub.com/) projects so far have had latin names, which honestly makes me sound way smarter than i actually am lol.
 
 ## Running Locally
 
