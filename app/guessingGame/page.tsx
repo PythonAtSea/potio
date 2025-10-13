@@ -77,7 +77,7 @@ export default function Page() {
         guessedPotion !== null &&
         selectedPotion !== null && (
           <div className="my-6 p-4 border-2 border-green-500 bg-card text-center">
-            Yep! You got it right! It's {potions[selectedPotion].name}
+            Yep! You got it right! It&apos;s {potions[selectedPotion].name}
             <Image
               src={potions[selectedPotion].image}
               alt=""

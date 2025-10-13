@@ -112,17 +112,17 @@ export function PotionRecipe({
               </p>
             )}
             {recipe.jeOnly && (
-              <span className="text-red-500 text-sm italic">
+              <span className="text-red-200 text-sm bg-red-800 font-bold w-fit px-2 py-1">
                 Java Edition Only!
               </span>
             )}
             {recipe.beOnly && (
-              <span className="text-red-500 text-sm italic">
+              <span className="text-red-200 text-sm bg-red-800 font-bold w-fit px-2 py-1">
                 Bedrock Edition Only!
               </span>
             )}
             {recipe.educationOnly && (
-              <span className="text-red-500 text-sm italic">
+              <span className="text-red-200 text-sm bg-red-800 font-bold w-fit px-2 py-1">
                 Education Edition Only!
               </span>
             )}
