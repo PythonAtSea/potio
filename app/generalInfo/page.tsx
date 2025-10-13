@@ -5,7 +5,7 @@ export default function Page() {
   return (
     <div className="flex flex-col max-w-4xl mx-auto p-6">
       <h1 className="font-semibold text-2xl">General Potion Brewing Info</h1>
-      <h2 className="text-xl">
+      <h2 className="text-xl mt-8 mb-4">
         {renderEffect("[CORRUPTED] Corrupted Potions")}
       </h2>
       <p>
@@ -38,7 +38,9 @@ export default function Page() {
         extended, both before and after they have been corrupted. They can also
         be turned into Splash or Lingering potions.
       </p>
-      <h2 className="text-xl">{renderEffect("[ENHANCED] Enhanced Potions")}</h2>
+      <h2 className="text-xl mt-8 mb-4">
+        {renderEffect("[ENHANCED] Enhanced Potions")}
+      </h2>
       <p>
         Enhancing a potion increases the potency of its effects, generally by
         100%. For example, a{" "}
@@ -70,7 +72,9 @@ export default function Page() {
         Dust to a base potion. Enhanced Potions can not be extended, and are
         generally around 50% the length of a normal potion.
       </p>
-      <h2 className="text-xl">{renderEffect("[EXTENDED] Extended Potions")}</h2>
+      <h2 className="text-xl mt-8 mb-4">
+        {renderEffect("[EXTENDED] Extended Potions")}
+      </h2>
       <p>
         Extending a potion increases the duration of its effects, generally by
         ~100%. For example, a{" "}
@@ -95,7 +99,7 @@ export default function Page() {
         Potions are brewed by adding Redstone Dust to a base potion. Extended
         Potions cannot be enhanced.
       </p>
-      <h2 className="text-xl">
+      <h2 className="text-xl mt-8 mb-4">
         {renderEffect("[SPLASH-POTION] Splash Potions")}
       </h2>
       <p>
@@ -104,9 +108,9 @@ export default function Page() {
         the splash point, the less length you will get. Splash potions can be
         crafted by adding Gunpowder to a base potion.
       </p>
-      <h1 className="text-xl">
+      <h2 className="text-xl mt-8 mb-4">
         {renderEffect("[LINGERING-POTION] Lingering Potions")}
-      </h1>
+      </h2>
       <p>
         Lingering Potions are potions that create a cloud of potion effect at
         the splash point, which lasts for a short duration. Players who enter
@@ -115,14 +119,14 @@ export default function Page() {
         potions shrink over time, and entities within the cloud cause it to
         shrink faster.
       </p>
-      <h2 className="text-xl">{renderEffect("[EYE-DROPS] Cures")}</h2>
+      <h2 className="text-xl mt-8 mb-4">{renderEffect("[EYE-DROPS] Cures")}</h2>
       <p>
         Cures are special potions that remove negative effects when consumed.
         They only exist in Education Edition (or Bedrock Edition with Education
         features enabled), and cannot be obtained in the standard game. There
         are four cures:
       </p>
-      <ul className="list-disc list-inside">
+      <ul className="list-disc list-inside m-4">
         <li>
           {renderEffect("[ANTIDOTE] ")}
           <Link
